@@ -490,3 +490,39 @@ a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
   #peek .thumb { margin: 0; height: 100%; aspect-ratio: auto; border: 0; }
 }
 @media (prefers-reduced-motion: reduce) { #peek { transition: opacity .2s; scale: 1; rotate: 0deg; } }
+
+/* ---------- Screen tiles on cards (pick a screen) ---------- */
+.screens { margin-top: 4px; }
+.screens-label { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--peach); margin: 0 0 10px; }
+.screens-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.screen-tile {
+  padding: 0; border: 1px solid var(--line); background: #0b0f17; color: var(--soft); cursor: pointer; text-align: left;
+  font: 400 12.5px var(--font); transition: border-color .2s, transform .2s;
+}
+.screen-tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.screen-tile span { display: block; padding: 7px 9px; }
+.screen-tile:hover, .screen-tile:focus-visible { border-color: var(--peach); transform: translateY(-2px); color: var(--text); }
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) {
+  .card.has-screens { grid-template-areas: "n k k" "n h h" "n p ." "n t ." "n s s" "n a a"; }
+  .card.has-screens .screens { grid-area: s; margin-top: 18px; }
+  .card.has-screens .screens-row { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 100%; }
+}
+@media (max-width: 960px) { .card.has-screens .thumb { display: none; } }
+
+/* ---------- Viewer (prototype / screenshots) inside the demo window ---------- */
+.viewer { position: absolute; inset: 0; display: grid; grid-template-columns: 170px minmax(0, 1fr); }
+.viewer-rail { overflow-y: auto; padding: 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; background: #0f1828; }
+.viewer-rail p { margin: 0 0 2px; font: 500 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.viewer-rail .screen-tile[aria-current="true"] { border-color: var(--peach); color: var(--peach); }
+.viewer-main { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.viewer-tip { margin: 0; padding: 10px 16px; font-size: 14px; color: var(--soft); background: rgba(231, 180, 147, .1); border-bottom: 1px solid var(--line); }
+.viewer-tip b { color: var(--peach); font-weight: 500; }
+.viewer-stage { position: relative; flex: 1; overflow: auto; background: #0b0f17; }
+.viewer-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.viewer-stage img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .viewer { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .viewer-rail { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px; }
+  .viewer-rail p { display: none; }
+  .viewer-rail .screen-tile { flex: 0 0 104px; }
+}

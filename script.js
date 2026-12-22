@@ -142,7 +142,7 @@
   function kick() { if (!raf) raf = requestAnimationFrame(place); }
   cards.forEach(function (card) {
     card.addEventListener('mouseenter', function (e) {
-      if (!fine.matches) return;
+      if (!fine.matches || card.classList.contains('has-screens')) return;
       var thumb = card.querySelector('.thumb');
       if (!thumb) return;
       var c = thumb.cloneNode(true);
@@ -157,4 +157,61 @@
     card.addEventListener('mouseleave', function () { current = null; peek.classList.remove('on'); });
   });
   window.addEventListener('scroll', function () { if (current) kick(); }, { passive: true });
+})();
+
+// Screen viewers: a guided Figma prototype and an EcoSnacks screenshot gallery,
+// shown in the same closable window as the live demos
+(function () {
+  var modal = document.getElementById('demo-modal');
+  var body = document.getElementById('demo-body');
+  var title = document.getElementById('demo-title');
+  var newtab = document.getElementById('demo-newtab');
+  if (!modal || !modal.showModal) return;
+  var FIGMA = 'https://www.figma.com/proto/hDBYAWveJ2Dtpac2oPvsWr/Creative-Arts-Academy-Project';
+  var viewers = {
+    caa: {
+      title: 'Creative Arts Academy · prototype',
+      tip: '<b>How to explore:</b> click buttons and menu links in the design, just like a website. Not sure what is clickable? Click any empty spot and the clickable areas flash blue. Switch screens on the left any time.',
+      screens: [['caa-home', 'Home', '166:1130'], ['caa-events', 'Events', '166:1050'], ['caa-admissions', 'Apply', '166:1015'], ['caa-community', 'Community', '166:933'], ['caa-courses', 'Courses', '166:854']],
+      link: function (id) { return FIGMA + '?node-id=' + id.replace(':', '-') + '&scaling=scale-down-width&content-scaling=fixed&page-id=166%3A362&starting-point-node-id=' + encodeURIComponent(id); },
+      show: function (stage, s) {
+        var src = 'https://embed.figma.com/proto/hDBYAWveJ2Dtpac2oPvsWr/Creative-Arts-Academy-Project?node-id=' + s[2].replace(':', '-') +
+          '&starting-point-node-id=' + encodeURIComponent(s[2]) + '&scaling=scale-down-width&content-scaling=fixed&page-id=166%3A362&embed-host=share&hide-ui=1';
+        stage.innerHTML = '<div class="loading">Loading the prototype…</div><iframe src="' + src + '" title="Creative Arts Academy prototype, ' + s[1] + ' screen" allowfullscreen></iframe>';
+      }
+    },
+    eco: {
+      title: 'EcoSnacks · screens',
+      tip: '<b>Screens from the running app</b> with demo data. Pick a screen on the left; scroll to see the whole page.',
+      screens: [['ecosnacks-home', 'Home'], ['ecosnacks-catalogue', 'Catalogue'], ['ecosnacks-events', 'Events'], ['ecosnacks-admin-users', 'Admin · users']],
+      show: function (stage, s) { stage.innerHTML = '<img src="img/projects/' + s[0] + '.png" alt="EcoSnacks ' + s[1] + ' screen">'; }
+    }
+  };
+  function open(key, start) {
+    var v = viewers[key];
+    title.textContent = v.title;
+    body.innerHTML = '<div class="viewer"><nav class="viewer-rail" aria-label="Screens"><p>Screens</p>' +
+      v.screens.map(function (s, i) {
+        return '<button type="button" class="screen-tile" data-i="' + i + '"><img src="img/projects/' + s[0] + '.png" alt=""><span>' + s[1] + '</span></button>';
+      }).join('') + '</nav><div class="viewer-main"><p class="viewer-tip">' + v.tip + '</p><div class="viewer-stage"></div></div></div>';
+    var stage = body.querySelector('.viewer-stage');
+    var tiles = body.querySelectorAll('.viewer-rail .screen-tile');
+    function pick(i) {
+      tiles.forEach(function (t, j) { t.setAttribute('aria-current', i === j ? 'true' : 'false'); });
+      v.show(stage, v.screens[i]);
+      stage.scrollTop = 0;
+      if (v.link) { newtab.hidden = false; newtab.href = v.link(v.screens[i][2]); newtab.textContent = 'Open in Figma ↗'; }
+    }
+    tiles.forEach(function (t) { t.addEventListener('click', function () { pick(+t.dataset.i); }); });
+    newtab.hidden = !v.link;
+    pick(start || 0);
+    modal.showModal();
+  }
+  document.querySelectorAll('[data-viewer]').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn.dataset.viewer, +btn.dataset.start); });
+  });
+  // Live demos reuse this window: restore its "new tab" link when one opens
+  document.querySelectorAll('[data-demo]').forEach(function (btn) {
+    btn.addEventListener('click', function () { newtab.hidden = false; newtab.textContent = 'Open in new tab ↗'; });
+  });
 })();
