@@ -318,3 +318,23 @@
   wrap.addEventListener('mouseenter', function () { vids.forEach(function (v) { var p = v.play(); if (p) p.catch(function () {}); }); });
   wrap.addEventListener('mouseleave', function () { vids.forEach(function (v) { v.pause(); }); });
 })();
+
+// Project videos: play in the demo window with captions; unloaded again on close
+(function () {
+  var modal = document.getElementById('demo-modal');
+  var body = document.getElementById('demo-body');
+  var title = document.getElementById('demo-title');
+  var newtab = document.getElementById('demo-newtab');
+  if (!modal || !modal.showModal) return;
+  document.querySelectorAll('[data-video]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      title.textContent = btn.dataset.title;
+      newtab.hidden = true;
+      body.innerHTML = '<div class="video-stage"><video controls autoplay playsinline preload="auto" poster="' + btn.dataset.poster + '">' +
+        '<source src="' + btn.dataset.video + '" type="video/mp4">' +
+        (btn.dataset.captions ? '<track kind="captions" src="' + btn.dataset.captions + '" srclang="en" label="English">' : '') +
+        '</video></div>';
+      modal.showModal();
+    });
+  });
+})();

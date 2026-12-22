@@ -571,3 +571,7 @@ a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
 @media (max-width: 1240px) { .od-t { width: 150px; height: 100px; } }
 @media (hover: none), (pointer: coarse), (max-width: 960px) { .od-thumbs { display: none; } }
 @media (prefers-reduced-motion: reduce) { .od-t { transition: opacity .2s ease; } }
+
+/* Project video in the demo window */
+.video-stage { position: absolute; inset: 0; display: grid; place-items: center; background: #05080d; }
+.video-stage video { width: 100%; height: 100%; object-fit: contain; background: #05080d; }
