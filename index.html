@@ -12,10 +12,35 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612221144">
+  <link rel="stylesheet" href="style.css?v=202612221148">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Cover: text only, framed like a viewfinder -->
+  <header class="cover" id="cover">
+    <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="cover-frame">
+      <span class="vc tl" aria-hidden="true"></span><span class="vc tr" aria-hidden="true"></span>
+      <span class="vc bl" aria-hidden="true"></span><span class="vc br" aria-hidden="true"></span>
+
+      <p class="cover-top" aria-hidden="true"><span><i class="dot"></i>Singapore</span><span>Portfolio · 2026</span></p>
+
+      <div class="cover-inner">
+        <p class="cover-eyebrow">AI Governance · Data Analytics · Cyber Security</p>
+        <h1 class="cover-name">KIMBERLY<span class="corner" aria-hidden="true"></span><br>TAN</h1>
+        <p class="cover-tag">Analytical thinking, creative <span style="white-space:nowrap">expression <span class="spark" aria-hidden="true">✨</span></span></p>
+        <p class="cover-role">Cyber Security student · SIM – University of Wollongong · Class of 2027</p>
+        <nav class="cover-links" aria-label="Jump to">
+          <a class="btn solid" href="#about">About me</a>
+          <a class="btn" href="#projects">Projects</a>
+          <a class="btn" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <a class="cover-next" href="#about" aria-label="Go to About">Explore<span aria-hidden="true"></span></a>
+    </div>
+  </header>
 
   <div class="layout">
     <!-- Sidebar: name, tagline and a film-strip menu -->
@@ -25,7 +50,7 @@
       <div class="side-head">
         <p class="eyebrow">Portfolio <span class="frame-count" id="frame-count" aria-hidden="true">Frame 01 / 06</span></p>
         <a href="#about" class="name">KIMBERLY<span class="corner" aria-hidden="true"></span><br>TAN</a>
-        <p class="tagline">Analytical thinking, <br>creative expression <span class="spark" aria-hidden="true">✨</span></p>
+        <p class="tagline">Analytical thinking, <br>creative <span style="white-space:nowrap">expression <span class="spark" aria-hidden="true">✨</span></span></p>
         <p class="role"><span id="typed">Cyber Security student · SIM – UOW, class of 2027</span><span class="caret" aria-hidden="true"></span></p>
       </div>
 
@@ -52,7 +77,7 @@
       <!-- 01 About -->
       <section id="about" class="section" data-frame="01">
         <p class="frame-label"><span>01</span>About</p>
-        <h1 class="hello reveal">Hi, I'm Kimberly.</h1>
+        <h2 class="hello reveal">Hi, I'm Kimberly.</h2>
         <div class="about reveal">
           <div class="about-text">
             <p class="lead">A Cyber Security student with a background that bridges technology and creativity.</p>
@@ -296,6 +321,6 @@
     <div class="modal-body" id="demo-body"></div>
   </dialog>
 
-  <script src="script.js?v=202612221144"></script>
+  <script src="script.js?v=202612221148"></script>
 </body>
 </html>
