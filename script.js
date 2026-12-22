@@ -309,3 +309,12 @@
   }
   btn.addEventListener('click', open);
 })();
+
+// Off duty collage: play the clip only while the card is hovered
+(function () {
+  var wrap = document.querySelector('.od-wrap');
+  if (!wrap) return;
+  var vids = wrap.querySelectorAll('video');
+  wrap.addEventListener('mouseenter', function () { vids.forEach(function (v) { var p = v.play(); if (p) p.catch(function () {}); }); });
+  wrap.addEventListener('mouseleave', function () { vids.forEach(function (v) { v.pause(); }); });
+})();
