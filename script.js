@@ -48,9 +48,8 @@
 
   // Role line cycles, typed out
   var roles = [
-    'AI Fluency & Digital Enablement Intern at Pfizer',
-    'Computer Science (Cyber Security) student at UOW',
-    'Former AI Ethics & Governance Associate Specialist at MSD',
+    'Cyber Security student · SIM – UOW, class of 2027',
+    'AI governance · data analytics · DevSecOps',
     'Photographer since age 14'
   ];
   var typed = document.getElementById('typed');
