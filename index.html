@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kimberly Abigail Tan · AI Governance, Analytics &amp; DevSecOps</title>
-  <meta name="description" content="Portfolio of Kimberly Abigail Tan: AI ethics and governance, data analytics, machine learning, DevSecOps, and photography.">
+  <meta name="description" content="Portfolio of Kimberly Abigail Tan: AI ethics and governance, data analytics, machine learning and DevSecOps.">
   <meta property="og:title" content="Kimberly Abigail · Portfolio">
-  <meta property="og:description" content="Analytical thinking, creative expression. AI governance, ML and DevSecOps projects, including a live MLOps demo.">
+  <meta property="og:description" content="Analytical thinking, creative expression. AI governance, ML and DevSecOps projects with live demos.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kimberlyabigailt.github.io/img/hero.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232c3a4a'/><path d='M40 16h8v8' stroke='%23e7b493' stroke-width='4' fill='none'/><text x='28' y='42' text-anchor='middle' font-family='Arial' font-size='22' letter-spacing='2' fill='white'>KA</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +24,7 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#lens">Lens</a>
+        <a href="#skills">Skills</a>
         <a href="#certifications">Credentials</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -33,39 +32,57 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: a camera viewfinder -->
     <section id="top" class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-inner wrap">
-        <p class="eyebrow light">AI Governance · Data Analytics · DevSecOps</p>
-        <h1 class="name">KIMBERLY<span class="corner" aria-hidden="true"></span><br>ABIGAIL</h1>
-        <p class="hero-line">Analytical thinking, creative expression.<br>
-          <span id="typed" aria-live="polite">AI Fluency &amp; Digital Enablement Intern at Pfizer</span><span class="caret" aria-hidden="true"></span></p>
-        <div class="actions">
-          <a class="btn solid" href="#projects">See my work</a>
-          <a class="btn ghost" href="https://mlops-assignment.streamlit.app/" target="_blank" rel="noopener">Live ML demo ↗</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
+      <div class="bokeh" aria-hidden="true">
+        <span style="--x:12%;--y:22%;--s:220px;--c:var(--sky);--d:0"></span>
+        <span style="--x:78%;--y:18%;--s:160px;--c:var(--peach);--d:1"></span>
+        <span style="--x:68%;--y:72%;--s:260px;--c:var(--sky);--d:2"></span>
+        <span style="--x:22%;--y:80%;--s:140px;--c:var(--peach);--d:3"></span>
+        <span style="--x:90%;--y:52%;--s:90px;--c:var(--sand);--d:1.5"></span>
+        <span style="--x:45%;--y:10%;--s:70px;--c:var(--peach);--d:2.5"></span>
       </div>
-      <a href="#about" class="scroll-hint" aria-label="Scroll to About">scroll</a>
+
+      <div class="viewfinder" id="viewfinder">
+        <span class="vc tl" aria-hidden="true"></span><span class="vc tr" aria-hidden="true"></span>
+        <span class="vc bl" aria-hidden="true"></span><span class="vc br" aria-hidden="true"></span>
+        <span class="thirds" aria-hidden="true"></span>
+        <span class="focus" id="focus" aria-hidden="true"></span>
+
+        <div class="hud top" aria-hidden="true"><span><i class="dot"></i>Singapore</span><span>Portfolio · 2026</span></div>
+
+        <div class="hero-inner">
+          <p class="eyebrow">AI Governance · Data Analytics · DevSecOps</p>
+          <h1 class="name">KIMBERLY<span class="corner" aria-hidden="true"></span><br>ABIGAIL</h1>
+          <p class="hero-line">Analytical thinking, creative expression.<br>
+            <span id="typed">AI Fluency &amp; Digital Enablement Intern at Pfizer</span><span class="caret" aria-hidden="true"></span></p>
+          <div class="actions">
+            <a class="btn solid" href="#projects">See my work</a>
+            <a class="btn" href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <div class="hud bottom" aria-hidden="true"><span>AI · Data · Security</span><span class="exposure">Photographer since 14</span></div>
+      </div>
     </section>
 
     <!-- About -->
-    <section id="about" class="section wrap about">
-      <figure class="about-photo vf reveal">
-        <img src="img/about.jpg" alt="A painted cat on a wall, framed through a gap in the foreground" width="900" height="1100" loading="lazy">
-      </figure>
-      <div class="about-text reveal">
-        <p class="eyebrow">About me</p>
-        <h2>I bridge technology and creativity.</h2>
-        <p>I'm completing a Bachelor of Computer Science (Cyber Security) at the University of Wollongong, after a Diploma in Applied AI &amp; Analytics and a Specialist Diploma in Agile Solutioning &amp; DevSecOps from Nanyang Polytechnic.</p>
-        <p>At MSD's AI Ethics and Governance team I reviewed AI risk assessments, coordinated review timelines with business and technical teams, and built Power BI dashboards to track AI risk. That work deepened my interest in responsible technology and data-driven problem-solving.</p>
-        <p>Beyond tech, I'm a creative at heart. I picked up a Canon EOS 200D at 14 and have photographed weddings, events and shoots since. Photography taught me to notice details and tell stories, and I bring that eye to dashboards and products too.</p>
-        <ul class="facts">
-          <li><strong>2 roles</strong><span>in AI ethics &amp; governance at MSD</span></li>
-          <li><strong>3</strong><span>programmes in AI, DevSecOps &amp; cyber security</span></li>
-          <li><strong>Age 14</strong><span>when I picked up my first camera</span></li>
-        </ul>
+    <section id="about" class="section">
+      <div class="wrap about">
+        <div class="about-lead reveal">
+          <p class="eyebrow">About me</p>
+          <h2>I bridge technology and creativity.</h2>
+          <ul class="facts">
+            <li><strong>2 roles</strong><span>in AI ethics &amp; governance at MSD</span></li>
+            <li><strong>3</strong><span>programmes in AI, DevSecOps &amp; cyber security</span></li>
+            <li><strong>Age 14</strong><span>when I picked up my first camera</span></li>
+          </ul>
+        </div>
+        <div class="about-text reveal">
+          <p>I'm completing a Bachelor of Computer Science (Cyber Security) at the University of Wollongong, after a Diploma in Applied AI &amp; Analytics and a Specialist Diploma in Agile Solutioning &amp; DevSecOps from Nanyang Polytechnic.</p>
+          <p>At MSD's AI Ethics and Governance team I reviewed AI risk assessments, coordinated review timelines with business and technical teams, and built Power BI dashboards to track AI risk. That work deepened my interest in responsible technology and data-driven problem-solving.</p>
+          <p>Beyond tech, I'm a creative at heart. I picked up a Canon EOS 200D at 14 and have photographed weddings, events and shoots since. Photography taught me to notice details and tell stories, and I bring that eye to dashboards and products too.</p>
+        </div>
       </div>
     </section>
 
@@ -128,84 +145,86 @@
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="section wrap">
-      <p class="eyebrow">Projects</p>
-      <h2 class="reveal">Things I've built</h2>
+    <section id="projects" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h2 class="reveal">Things I've built</h2>
 
-      <article class="feature vf reveal">
-        <div class="feature-text">
-          <p class="kicker">Machine learning · MLOps</p>
-          <h3>Mushroom &amp; rental price prediction</h3>
-          <p>An end-to-end MLOps team project. Hydra-configured PyCaret pipelines take two datasets from raw CSV to tuned models, tracked in MLflow and versioned with DVC, then served in a multi-page Streamlit app.</p>
-          <div class="stats">
-            <div><strong>100%</strong><span>mushroom hold-out accuracy</span></div>
-            <div><strong>R² 0.59</strong><span>rental price (CatBoost)</span></div>
-          </div>
-          <ul class="tags"><li>Python</li><li>PyCaret</li><li>Hydra</li><li>MLflow</li><li>DVC</li><li>Streamlit</li></ul>
-          <div class="actions">
-            <a class="btn solid" href="https://mlops-assignment.streamlit.app/" target="_blank" rel="noopener">Open live demo ↗</a>
-            <button class="btn" id="load-demo" type="button">Try it here</button>
-          </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="live" aria-pressed="false">Live demos</button>
+          <button type="button" class="chip" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
+          <button type="button" class="chip" data-filter="dev" aria-pressed="false">Software &amp; DevSecOps</button>
+          <button type="button" class="chip" data-filter="ux" aria-pressed="false">UX &amp; Analytics</button>
         </div>
-        <div class="demo" id="demo">
-          <div class="demo-frame" aria-hidden="true"><span></span><span></span><span></span></div>
-          <p>The demo runs on Streamlit's free tier. It loads when you click <em>Try it here</em>, and may take about a minute to wake up.</p>
+
+        <div class="cards" id="cards">
+          <article class="card vf reveal" data-cat="ml">
+            <p class="kicker">Applied AI · Team web app</p>
+            <h3>Dementia activity recommender</h3>
+            <p>Part of a team Flask web app with several health prediction tools. I built the activities section: a PyCaret classifier that recommends one of seven activity types, such as singing, art viewing or object handling, from a patient's profile and changes in well-being.</p>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>PyCaret</li><li>HTML &amp; CSS</li></ul>
+          </article>
+
+          <article class="card vf reveal" data-cat="ml live">
+            <p class="kicker">Deep learning · Computer vision <span class="live">Live</span></p>
+            <h3>AI-generated vs. real art</h3>
+            <p>A classification model that tests how well a model can tell AI-generated artwork apart from real art images.</p>
+            <ul class="tags"><li>Deep learning</li><li>Image classification</li><li>Streamlit</li></ul>
+            <div class="card-actions">
+              <button type="button" class="link-btn" data-demo="https://ai-vs-real-art.streamlit.app/" data-title="AI-generated vs. real art">Try it here</button>
+              <a class="link-btn" href="https://ai-vs-real-art.streamlit.app/" target="_blank" rel="noopener">New tab ↗</a>
+            </div>
+          </article>
+
+          <article class="card vf reveal" data-cat="dev">
+            <p class="kicker">Final-year project · In progress</p>
+            <h3>FairFlow</h3>
+            <p>Fair shift and event allocation for volunteer and member-based organisations. My Bachelor of Computer Science final-year team project.</p>
+            <ul class="tags"><li>Python</li><li>TypeScript</li></ul>
+          </article>
+
+          <article class="card vf reveal" data-cat="dev">
+            <p class="kicker">DevSecOps capstone</p>
+            <h3>EcoSnacks</h3>
+            <p>A full-stack solution for a sustainable snack retailer that reduces food waste and supports local producers, built with DevSecOps practices and eco-conscious design.</p>
+            <ul class="tags"><li>JavaScript</li><li>DevSecOps</li></ul>
+          </article>
+
+          <article class="card vf reveal" data-cat="ml live">
+            <p class="kicker">Machine learning · MLOps <span class="live">Live</span></p>
+            <h3>Mushroom &amp; rental price prediction</h3>
+            <p>A team MLOps pipeline: Hydra-configured PyCaret models tracked in MLflow and versioned with DVC, served in a Streamlit app. 100% hold-out accuracy for mushrooms; R² 0.59 for rental prices.</p>
+            <ul class="tags"><li>PyCaret</li><li>Hydra</li><li>MLflow</li><li>DVC</li><li>Streamlit</li></ul>
+            <div class="card-actions">
+              <button type="button" class="link-btn" data-demo="https://mlops-assignment.streamlit.app/" data-title="Mushroom &amp; rental price prediction">Try it here</button>
+              <a class="link-btn" href="https://mlops-assignment.streamlit.app/" target="_blank" rel="noopener">New tab ↗</a>
+            </div>
+          </article>
+
+          <article class="card vf reveal" data-cat="ml">
+            <p class="kicker">AutoML</p>
+            <h3>Houseplant health classifier</h3>
+            <p>Classifies images of houseplants as healthy or needing attention, so owners can act sooner.</p>
+            <ul class="tags"><li>AutoML</li><li>Image classification</li></ul>
+          </article>
+
+          <article class="card vf reveal" data-cat="ux">
+            <p class="kicker">Lean UX · Power Platform</p>
+            <h3>CET management system</h3>
+            <p>A Power Apps dashboard for continuing-education course management, tracking, scheduling and version control, designed with Lean UX.</p>
+            <ul class="tags"><li>Power Apps</li><li>Lean UX</li><li>Figma</li></ul>
+          </article>
+
+          <article class="card vf reveal" data-cat="ux">
+            <p class="kicker">Visual analytics</p>
+            <h3>Is Singapore a good place to live?</h3>
+            <p>Collected data on living conditions in Singapore and analysed it in Power BI with clear visualisations to answer the question.</p>
+            <ul class="tags"><li>Power BI</li><li>Data modelling</li></ul>
+          </article>
         </div>
-      </article>
-
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
-        <button type="button" class="chip" data-filter="dev" aria-pressed="false">Software &amp; DevSecOps</button>
-        <button type="button" class="chip" data-filter="ux" aria-pressed="false">UX &amp; Analytics</button>
+        <p class="note">Live demos run on Streamlit's free tier and may take about a minute to wake up. Most other project code lives in private coursework repositories; I'm happy to walk through any of them.</p>
       </div>
-
-      <div class="cards" id="cards">
-        <article class="card vf reveal" data-cat="ml">
-          <p class="kicker">Applied AI · Team web app</p>
-          <h3>Dementia activity recommender</h3>
-          <p>Part of a team Flask web app with several health prediction tools. I built the activities section: a PyCaret classifier that recommends one of seven activity types, such as singing, art viewing or object handling, from a patient's profile and changes in well-being.</p>
-          <ul class="tags"><li>Python</li><li>Flask</li><li>PyCaret</li><li>HTML &amp; CSS</li></ul>
-        </article>
-        <article class="card vf reveal" data-cat="dev">
-          <p class="kicker">Final-year project · In progress</p>
-          <h3>FairFlow</h3>
-          <p>Fair shift and event allocation for volunteer and member-based organisations. My Bachelor of Computer Science final-year team project.</p>
-          <ul class="tags"><li>Python</li><li>TypeScript</li></ul>
-        </article>
-        <article class="card vf reveal" data-cat="dev">
-          <p class="kicker">DevSecOps capstone</p>
-          <h3>EcoSnacks</h3>
-          <p>A full-stack solution for a sustainable snack retailer that reduces food waste and supports local producers, built with DevSecOps practices and eco-conscious design.</p>
-          <ul class="tags"><li>JavaScript</li><li>DevSecOps</li></ul>
-        </article>
-        <article class="card vf reveal" data-cat="ml">
-          <p class="kicker">Deep learning · Computer vision · <span class="live">Live</span></p>
-          <h3>AI-generated vs. real art</h3>
-          <p>A classification model that tests how well a model can tell AI-generated artwork apart from real art images.</p>
-          <ul class="tags"><li>Deep learning</li><li>Image classification</li><li>Streamlit</li></ul>
-          <a class="card-link" href="https://ai-vs-real-art.streamlit.app/" target="_blank" rel="noopener">Try the live demo ↗</a>
-        </article>
-        <article class="card vf reveal" data-cat="ml">
-          <p class="kicker">AutoML</p>
-          <h3>Houseplant health classifier</h3>
-          <p>Classifies images of houseplants as healthy or needing attention, so owners can act sooner.</p>
-          <ul class="tags"><li>AutoML</li><li>Image classification</li></ul>
-        </article>
-        <article class="card vf reveal" data-cat="ux">
-          <p class="kicker">Lean UX · Power Platform</p>
-          <h3>CET management system</h3>
-          <p>A Power Apps dashboard for continuing-education course management, tracking, scheduling and version control, designed with Lean UX.</p>
-          <ul class="tags"><li>Power Apps</li><li>Lean UX</li><li>Figma</li></ul>
-        </article>
-        <article class="card vf reveal" data-cat="ux">
-          <p class="kicker">Visual analytics</p>
-          <h3>Is Singapore a good place to live?</h3>
-          <p>Collected data on living conditions in Singapore and analysed it in Power BI with clear visualisations to answer the question.</p>
-          <ul class="tags"><li>Power BI</li><li>Data modelling</li></ul>
-        </article>
-      </div>
-      <p class="note">Most project code lives in private coursework repositories. I'm happy to walk through any of them.</p>
     </section>
 
     <!-- Skills -->
@@ -234,40 +253,18 @@
       </div>
     </section>
 
-    <!-- Lens -->
-    <section id="lens" class="section wrap">
-      <p class="eyebrow">Through my lens</p>
-      <h2 class="reveal">I notice details.</h2>
-      <p class="lens-intro reveal">A few frames from my photography. Hover to focus, click to view.</p>
-      <div class="lens">
-        <button type="button" class="shot vf reveal" data-full="img/hero.jpg" data-caption="Calm water, dry grass · landscape">
-          <span class="frame"><img src="img/hero.jpg" alt="A calm bay with a line of buoys, mountains and dry grass in the foreground" loading="lazy"></span>
-          <span class="cap">Landscape</span>
-        </button>
-        <button type="button" class="shot vf reveal" data-full="img/tea.jpg" data-caption="Joel x Germaine · tea ceremony details, 2025">
-          <span class="frame"><img src="img/tea.jpg" alt="Red and white double-happiness tea set on a wooden table" loading="lazy"></span>
-          <span class="cap">Joel x Germaine · 2025</span>
-        </button>
-        <button type="button" class="shot vf reveal" data-full="img/fashion.jpg" data-caption="IYKYK Fashion Event · 2023">
-          <span class="frame"><img src="img/fashion.jpg" alt="A pale pink garment on a hanger with a designer label" loading="lazy"></span>
-          <span class="cap">IYKYK Fashion Event · 2023</span>
-        </button>
-      </div>
-      <a class="insta" href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener">More on Instagram <strong>@kimmushots</strong> ↗</a>
-    </section>
-
     <!-- Credentials -->
-    <section id="certifications" class="section tint">
+    <section id="certifications" class="section">
       <div class="wrap">
         <p class="eyebrow">Certifications &amp; education</p>
         <h2 class="reveal">Credentials</h2>
 
-        <a class="cert-feature vf reveal" href="https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/" target="_blank" rel="noopener">
-          <img src="img/ms-associate.svg" alt="Microsoft Certified Associate badge" width="120" height="120">
+        <a class="cert-feature vf reveal" href="https://www.credly.com/badges/c0a89f98-f084-4b69-a8e0-e6121ff2475c" target="_blank" rel="noopener">
+          <img src="img/ms-associate.svg" alt="Microsoft Certified Associate badge" width="104" height="104">
           <span>
             <span class="issuer">Professional certification · Microsoft</span>
             <span class="cert-name">Microsoft Certified: Power BI Data Analyst Associate</span>
-            <span class="date">Earned Apr 2022 · View certification ↗</span>
+            <span class="date">Earned Apr 2022 · Verify on Credly ↗</span>
           </span>
         </a>
 
@@ -290,14 +287,18 @@
 
     <!-- Contact -->
     <section id="contact" class="contact">
-      <div class="wrap">
-        <p class="eyebrow light">Contact</p>
+      <div class="bokeh soft" aria-hidden="true">
+        <span style="--x:85%;--y:30%;--s:240px;--c:var(--peach);--d:0"></span>
+        <span style="--x:10%;--y:75%;--s:200px;--c:var(--sky);--d:2"></span>
+      </div>
+      <div class="wrap contact-inner">
+        <p class="eyebrow">Contact</p>
         <h2>Let's connect.</h2>
         <p>I'm open to roles in AI governance, data analytics and secure software delivery.</p>
         <div class="actions">
           <a class="btn solid" href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn ghost" href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn ghost" href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="btn" href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
       </div>
     </section>
@@ -307,10 +308,15 @@
     <div class="wrap">© <span id="year">2026</span> Kimberly Abigail Tan · Singapore</div>
   </footer>
 
-  <dialog id="lightbox" aria-label="Photo viewer">
-    <img src="" alt="">
-    <p class="lb-cap"></p>
-    <button type="button" class="lb-close" aria-label="Close">×</button>
+  <dialog id="demo-modal" aria-labelledby="demo-title">
+    <div class="modal-bar">
+      <span id="demo-title">Live demo</span>
+      <span class="modal-actions">
+        <a id="demo-newtab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <button type="button" class="modal-close" aria-label="Close demo" autofocus>×</button>
+      </span>
+    </div>
+    <div class="modal-body" id="demo-body"></div>
   </dialog>
 
   <script src="script.js"></script>
