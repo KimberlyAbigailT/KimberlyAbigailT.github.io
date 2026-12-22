@@ -4,55 +4,49 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Nav gets a background once you scroll, and underlines the section in view
-  var nav = document.getElementById('nav');
-  function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // On small screens the sidebar becomes a header that tucks away, leaving only the film strip pinned
+  var side = document.querySelector('.side');
+  var film = document.querySelector('.film');
+  function setHeadHeight() {
+    var h = side.offsetHeight - film.offsetHeight;
+    document.documentElement.style.setProperty('--head-h', h + 'px');
+  }
+  window.addEventListener('resize', setHeadHeight);
+  setHeadHeight();
 
-  var links = {};
-  document.querySelectorAll('.nav nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  // Film strip: highlight the frame in view and update the frame counter
+  var frames = document.querySelectorAll('.film a');
+  var counter = document.getElementById('frame-count');
+  var total = ('0' + frames.length).slice(-2);
+  function activate(id) {
+    frames.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) {
+        if (counter) counter.textContent = 'Frame ' + a.dataset.frame + ' / ' + total;
+        if (film.scrollWidth > film.clientWidth) {
+          film.scrollTo({ left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
+    });
+  }
 
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
-          if (links[e.target.id]) links[e.target.id].classList.add('active');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top'].concat(Object.keys(links)).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+      entries.forEach(function (e) { if (e.isIntersecting) activate(e.target.id); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('main .section').forEach(function (s) { spy.observe(s); });
 
     var rev = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
+  activate('about');
 
-  // Hero viewfinder: focus square follows the cursor and "locks" on buttons and the name;
-  // the out-of-focus lights drift slightly the other way.
-  var vf = document.getElementById('viewfinder');
-  var focus = document.getElementById('focus');
-  var lights = document.querySelectorAll('.hero .bokeh span');
-  if (vf && !reduce && window.matchMedia('(hover: hover)').matches) {
-    vf.addEventListener('mousemove', function (e) {
-      var r = vf.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      focus.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      focus.classList.toggle('locked', !!e.target.closest('.btn, .name'));
-      var dx = (x / r.width - 0.5), dy = (y / r.height - 0.5);
-      lights.forEach(function (s, i) {
-        var depth = (i % 3 + 1) * 10;
-        s.style.setProperty('--px', (-dx * depth) + 'px');
-        s.style.setProperty('--py', (-dy * depth) + 'px');
-      });
-    });
-  }
-
-  // Hero line cycles through roles, typed out
+  // Role line cycles, typed out
   var roles = [
     'AI Fluency & Digital Enablement Intern at Pfizer',
     'Computer Science (Cyber Security) student at UOW',
@@ -71,7 +65,7 @@
         if (i >= roles[r].length) { deleting = true; typed.textContent = roles[r]; return setTimeout(tick, 2600); }
       }
       typed.textContent = roles[r].slice(0, i) || '\u00a0';
-      setTimeout(tick, deleting ? 28 : 55);
+      setTimeout(tick, deleting ? 26 : 50);
     }, 2600);
   }
 
