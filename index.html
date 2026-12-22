@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612221455">
+  <link rel="stylesheet" href="style.css?v=202612221510">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -46,7 +46,7 @@
         <p class="cover-lead">Cyber Security student at SIM – University of Wollongong, exploring where AI meets security. Photographer since 14.</p>
         <ul class="stats">
           <li><b>11</b><span>projects</span></li>
-          <li><b>03</b><span>live ML demos</span></li>
+          <li><b>04</b><span>live ML demos</span></li>
           <li><b>'27</b><span>graduating</span></li>
         </ul>
         <div class="cover-links">
@@ -245,12 +245,16 @@
             </div>
           </article>
 
-                    <article class="card vf reveal" data-cat="ml">
+          <article class="card vf reveal" data-cat="ml live">
             <div class="thumb"><img src="img/projects/dementia.png" alt="Session type prediction form recommending an activity for a dementia patient" loading="lazy" width="640" height="400" style="object-position:top"><span class="frame-no" aria-hidden="true">▸ 01A</span></div>
-            <p class="kicker">Applied AI · Team web app</p>
+            <p class="kicker">Applied AI · Recommender <span class="live">Live</span></p>
             <h3>Dementia activity recommender</h3>
-            <p>Part of a team Flask web app with several health prediction tools. I built the activities section: a PyCaret classifier that recommends one of seven activity types, such as singing, art viewing or object handling, from a patient's profile and changes in well-being.</p>
-            <ul class="tags"><li>Python</li><li>Flask</li><li>PyCaret</li><li>HTML & CSS</li></ul>
+            <p>A classifier that recommends one of seven arts and museum sessions, such as singing, art viewing or object handling, for a person living with dementia, from their profile and recent changes in well-being. It shows the top three suggestions with the model's confidence.</p>
+            <ul class="tags"><li>Python</li><li>PyCaret</li><li>Extra Trees</li><li>Streamlit</li></ul>
+            <div class="card-actions">
+              <button type="button" class="link-btn" data-demo="https://kimberly-dementia-recommender.streamlit.app/" data-title="Dementia activity recommender">Try it here</button>
+              <a class="link-btn" href="https://kimberly-dementia-recommender.streamlit.app/" target="_blank" rel="noopener">New tab ↗</a>
+            </div>
           </article>
 
           <article class="card vf reveal" data-cat="ml live">
@@ -413,6 +417,6 @@
     <div class="modal-body" id="demo-body"></div>
   </dialog>
 
-  <script src="script.js?v=202612221455"></script>
+  <script src="script.js?v=202612221510"></script>
 </body>
 </html>
