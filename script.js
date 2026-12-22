@@ -185,6 +185,12 @@
       tip: '<b>Screens from the running app</b> with demo data. Pick a screen on the left; scroll to see the whole page.',
       screens: [['ecosnacks-home', 'Home'], ['ecosnacks-catalogue', 'Catalogue'], ['ecosnacks-events', 'Events'], ['ecosnacks-admin-users', 'Admin · users']],
       show: function (stage, s) { stage.innerHTML = '<img src="img/projects/' + s[0] + '.png" alt="EcoSnacks ' + s[1] + ' screen">'; }
+    },
+    adv: {
+      title: 'Attacking & defending image classifiers · results',
+      tip: '<b>From my notebook.</b> Each picture is a CIFAR-10 test image after my attack, labelled with what the model now predicts. Universal perturbation: one shared pattern, 92% of images misclassified as "cat". Adaptive attack: still 94% fooled with a random-crop defence switched on.',
+      screens: [['adv-universal', 'Universal perturbation'], ['adv-adaptive', 'Adaptive attack']],
+      show: function (stage, s) { stage.innerHTML = '<img src="img/projects/' + s[0] + '.png" alt="' + s[1] + ' results" style="max-width:990px;margin:0 auto;background:#fff">'; }
     }
   };
   function open(key, start) {
@@ -214,4 +220,92 @@
   document.querySelectorAll('[data-demo]').forEach(function (btn) {
     btn.addEventListener('click', function () { newtab.hidden = false; newtab.textContent = 'Open in new tab ↗'; });
   });
+})();
+
+
+// IDS demo: a JavaScript port of my Python anomaly-based IDS (same generation, baseline and scoring)
+(function () {
+  var modal = document.getElementById('demo-modal');
+  var body = document.getElementById('demo-body');
+  var title = document.getElementById('demo-title');
+  var newtab = document.getElementById('demo-newtab');
+  var btn = document.querySelector('[data-ids]');
+  if (!btn || !modal || !modal.showModal) return;
+  // Events.txt: name, type (C continuous / D discrete), min, max, weight
+  var EVENTS = [
+    ['Logins', 'D', 0, Infinity, 2], ['Time online', 'C', 0, 1440, 3], ['Emails sent', 'D', 0, Infinity, 1],
+    ['Emails opened', 'D', 0, Infinity, 1], ['Emails deleted', 'D', 0, Infinity, 2]
+  ];
+  // Stats.txt (normal behaviour) and a suspicious profile to test against
+  var NORMAL = { 'Logins': [4, 1.5], 'Time online': [150.5, 25], 'Emails sent': [10, 3], 'Emails opened': [12, 4.5], 'Emails deleted': [7, 2.25] };
+  var SUSPICIOUS = { 'Logins': [9, 2], 'Time online': [290, 40], 'Emails sent': [26, 5], 'Emails opened': [12, 4.5], 'Emails deleted': [19, 4] };
+  var THRESHOLD = 2 * EVENTS.reduce(function (t, e) { return t + e[4]; }, 0);
+  function gauss(m, sd) { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return m + sd * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function generate(stats, days) {
+    var out = [];
+    for (var d = 1; d <= days; d++) {
+      var rec = { Day: d };
+      EVENTS.forEach(function (e) {
+        var m = stats[e[0]][0], sd = stats[e[0]][1], v;
+        do { v = sd > 0 ? gauss(m, sd) : m; } while (v < e[2] || v > e[3]);
+        rec[e[0]] = e[1] === 'D' ? Math.round(v) : Math.round(v * 100) / 100;
+      });
+      out.push(rec);
+    }
+    return out;
+  }
+  function baselineOf(logs) {
+    var b = {};
+    EVENTS.forEach(function (e) {
+      var xs = logs.map(function (r) { return r[e[0]]; });
+      var mean = xs.reduce(function (a, x) { return a + x; }, 0) / xs.length;
+      var sd = Math.sqrt(xs.reduce(function (a, x) { return a + (x - mean) * (x - mean); }, 0) / (xs.length - 1));
+      b[e[0]] = [Math.round(mean * 100) / 100, Math.round(sd * 100) / 100];
+    });
+    return b;
+  }
+  function score(rec, base) {
+    return EVENTS.reduce(function (t, e) {
+      var dev = Math.abs(rec[e[0]] - base[e[0]][0]);
+      if (base[e[0]][1] > 0) dev /= base[e[0]][1];
+      return t + dev * e[4];
+    }, 0);
+  }
+  function fmt(n) { return (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0); }
+  function open() {
+    title.textContent = 'Anomaly-based IDS · live demo';
+    newtab.hidden = true;
+    body.innerHTML = '<div class="ids">' +
+      '<p class="viewer-tip"><b>How it works:</b> step 1 learns what a normal day looks like from 30 simulated days. Step 2 simulates a new week and scores each day: for every event, how many standard deviations it is from normal, times that event\'s weight. A day is <b>flagged</b> when the score reaches ' + THRESHOLD + ' (twice the total weight).</p>' +
+      '<div class="ids-grid"><section><h4>1 · Learned baseline <small>(30 normal days)</small></h4><table class="ids-base"></table>' +
+      '<button type="button" class="link-btn ids-relearn">Re-learn baseline</button></section>' +
+      '<section><h4>2 · Test a week</h4><div class="ids-actions"><button type="button" class="btn solid" data-week="normal">Normal week</button>' +
+      '<button type="button" class="btn" data-week="sus">Suspicious week</button></div>' +
+      '<p class="ids-note">Suspicious week = a compromised account: more logins, longer sessions, mass email sending and deleting.</p>' +
+      '<table class="ids-out"></table></section></div>' +
+      '<p class="ids-foot">A JavaScript port of my Python IDS: same Gaussian activity generator, baseline statistics and weighted anomaly counter.</p></div>';
+    var base;
+    function learn() {
+      base = baselineOf(generate(NORMAL, 30));
+      body.querySelector('.ids-base').innerHTML = '<tr><th>Event</th><th>Weight</th><th>Mean</th><th>SD</th></tr>' +
+        EVENTS.map(function (e) { return '<tr><td>' + e[0] + '</td><td>' + e[4] + '</td><td>' + base[e[0]][0] + '</td><td>' + base[e[0]][1] + '</td></tr>'; }).join('');
+      body.querySelector('.ids-out').innerHTML = '<tr><td class="ids-empty">Pick a week to test.</td></tr>';
+    }
+    function test(kind) {
+      var days = generate(kind === 'sus' ? SUSPICIOUS : NORMAL, 7);
+      var flagged = 0;
+      var rows = days.map(function (r) {
+        var sc = score(r, base), bad = sc >= THRESHOLD; if (bad) flagged++;
+        var w = Math.min(100, sc / (THRESHOLD * 2) * 100);
+        return '<tr class="' + (bad ? 'bad' : 'ok') + '"><td>Day ' + r.Day + '</td><td class="ids-bar"><span style="width:' + w + '%"></span><i style="left:50%"></i></td><td>' + fmt(sc) + '</td><td>' + (bad ? 'FLAGGED' : 'OKAY') + '</td></tr>';
+      }).join('');
+      body.querySelector('.ids-out').innerHTML = '<tr><th>Day</th><th>Score vs threshold</th><th>Score</th><th>Status</th></tr>' + rows +
+        '<tr><td colspan="4" class="ids-sum">' + flagged + ' of 7 days flagged</td></tr>';
+    }
+    learn();
+    body.querySelector('.ids-relearn').addEventListener('click', learn);
+    body.querySelectorAll('[data-week]').forEach(function (b) { b.addEventListener('click', function () { test(b.dataset.week); }); });
+    modal.showModal();
+  }
+  btn.addEventListener('click', open);
 })();

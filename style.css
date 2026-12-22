@@ -526,3 +526,24 @@ a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
   .viewer-rail p { display: none; }
   .viewer-rail .screen-tile { flex: 0 0 104px; }
 }
+
+/* ---------- IDS demo ---------- */
+.ids { position: absolute; inset: 0; overflow-y: auto; }
+.ids-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; padding: 22px 24px 8px; }
+.ids h4 { margin: 0 0 12px; font-weight: 500; font-size: 17px; color: var(--text); }
+.ids h4 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.ids table { width: 100%; border-collapse: collapse; font: 400 13.5px var(--mono); color: var(--soft); margin-bottom: 12px; }
+.ids th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.ids td { padding: 7px 8px; border-bottom: 1px solid rgba(243, 238, 230, .06); }
+.ids-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.ids-note, .ids-foot { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+.ids-foot { padding: 0 24px 20px; }
+.ids-empty { color: var(--muted); }
+.ids-bar { position: relative; width: 40%; }
+.ids-bar span { display: block; height: 8px; border-radius: 4px; background: #58c793; }
+.ids-bar i { position: absolute; top: 3px; bottom: 3px; width: 2px; background: var(--text); opacity: .6; }
+.ids tr.bad td { color: #f0a08a; }
+.ids tr.bad .ids-bar span { background: #e06c5a; }
+.ids tr.ok td:last-child { color: #58c793; }
+.ids-sum { color: var(--text); font-weight: 500; }
+@media (max-width: 760px) { .ids-grid { grid-template-columns: 1fr; } }
