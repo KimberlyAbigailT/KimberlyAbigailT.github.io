@@ -49,7 +49,7 @@
   // Role line cycles, typed out
   var roles = [
     'Cyber Security student · SIM – UOW, class of 2027',
-    'Exploring AI governance · AI security · blue team',
+    'Exploring AI governance · AI security · blue & red team',
     'Photographer since age 14'
   ];
   var typed = document.getElementById('typed');
