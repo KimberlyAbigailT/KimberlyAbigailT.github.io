@@ -236,6 +236,10 @@ main { min-width: 0; padding: 0 clamp(24px, 5vw, 72px); max-width: 1060px; }
 a.cert-link { color: var(--text); text-decoration: none; border-left-color: var(--peach); transition: border-color .2s, transform .2s; }
 a.cert-link:hover, a.cert-link:focus-visible { border-color: var(--peach); transform: translateY(-2px); }
 a.cert-link .date { color: var(--peach); }
+a.cert-link { flex-direction: row; align-items: center; gap: 16px; }
+a.cert-link img { width: 64px; height: 64px; object-fit: cover; flex: none; border-radius: 8px; background: #fff; padding: 2px; transition: transform .4s ease; }
+a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
+.cert-text { display: flex; flex-direction: column; gap: 4px; }
 .edu { list-style: none; padding: 0; margin: 0; }
 .edu li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
 .edu li:last-child { border-bottom: 0; }
