@@ -297,3 +297,9 @@ dialog#lightbox img { max-height: 82vh; width: auto; margin: 0 auto; }
   .demo iframe { height: 700px; }
 }
 .js .card.reveal.in:hover { transform: translateY(-4px); }
+.card-link { align-self: flex-start; margin-top: -4px; color: var(--ink); text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--peach); padding-bottom: 2px; }
+.card-link:hover { color: var(--water); border-color: var(--water); }
+.live { color: var(--water); }
+.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3fae7a; margin-right: 6px; vertical-align: 1px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
