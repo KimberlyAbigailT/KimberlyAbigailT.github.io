@@ -49,7 +49,7 @@
   // Role line cycles, typed out
   var roles = [
     'Cyber Security student · SIM – UOW, class of 2027',
-    'AI governance · data analytics · DevSecOps',
+    'Exploring AI governance · AI security · blue team',
     'Photographer since age 14'
   ];
   var typed = document.getElementById('typed');
@@ -100,4 +100,15 @@
   modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
   modal.addEventListener('close', function () { body.innerHTML = ''; });
+})();
+
+// Intro plays once per visit; click or any key skips it
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro || !document.documentElement.classList.contains('play-intro')) return;
+  try { sessionStorage.setItem('kt-intro', '1'); } catch (e) {}
+  function done() { document.documentElement.classList.remove('play-intro'); }
+  intro.addEventListener('click', done);
+  window.addEventListener('keydown', done, { once: true });
+  setTimeout(done, 3000);
 })();

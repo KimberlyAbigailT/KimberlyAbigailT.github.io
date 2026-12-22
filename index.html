@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kimberly Tan · AI Governance, Analytics &amp; DevSecOps</title>
+  <script>try{if(!sessionStorage.getItem("kt-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("play-intro")}catch(e){}</script>
   <meta name="description" content="Portfolio of Kimberly Tan: AI ethics and governance, data analytics, machine learning and DevSecOps. Photographer at heart.">
   <meta property="og:title" content="Kimberly Tan · Portfolio">
   <meta property="og:description" content="Analytical thinking, creative expression. AI governance, ML and DevSecOps projects with live demos.">
@@ -11,42 +12,82 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232c3a4a'/><path d='M40 16h8v8' stroke='%23e7b493' stroke-width='4' fill='none'/><text x='28' y='42' text-anchor='middle' font-family='Arial' font-size='22' letter-spacing='2' fill='white'>KT</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612221148">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=202612221200">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></symbol>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Cover: text only, framed like a viewfinder -->
+  <!-- Intro: a quick hello in Singapore's four languages (first visit per session only) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <p class="intro-words"><span>Hello</span><span>你好</span><span>Selamat datang</span><span>வணக்கம்</span><span>Hello, I'm Kimberly</span></p>
+    <p class="intro-meta"><span>KT 400</span><span>Loading film…</span></p>
+  </div>
+
+  <!-- Cover: a film frame and a code editor, no background image -->
   <header class="cover" id="cover">
-    <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="cover-frame">
-      <span class="vc tl" aria-hidden="true"></span><span class="vc tr" aria-hidden="true"></span>
-      <span class="vc bl" aria-hidden="true"></span><span class="vc br" aria-hidden="true"></span>
+    <div class="cover-bar">
+      <a class="monogram" href="#cover" aria-label="Kimberly Tan, home">KT<span class="corner" aria-hidden="true"></span></a>
+      <nav class="pill" aria-label="Quick links">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
 
-      <p class="cover-top" aria-hidden="true"><span><i class="dot"></i>Singapore</span><span>Portfolio · 2026</span></p>
-
-      <div class="cover-inner">
-        <p class="cover-eyebrow">AI Governance · Data Analytics · Cyber Security</p>
-        <h1 class="cover-name">KIMBERLY<span class="corner" aria-hidden="true"></span><br>TAN</h1>
+    <div class="cover-grid">
+      <div class="cover-text">
+        <p class="prompt"><span class="p-user">kim@sg</span>:<span class="p-path">~/portfolio</span>$ whoami<span class="caret" aria-hidden="true"></span></p>
+        <h1 class="cover-name"><span class="solid">KIMBERLY</span><span class="accent">TAN</span></h1>
         <p class="cover-tag">Analytical thinking, creative <span style="white-space:nowrap">expression <span class="spark" aria-hidden="true">✨</span></span></p>
-        <p class="cover-role">Cyber Security student · SIM – University of Wollongong · Class of 2027</p>
-        <nav class="cover-links" aria-label="Jump to">
-          <a class="btn solid" href="#about">About me</a>
-          <a class="btn" href="#projects">Projects</a>
-          <a class="btn" href="#contact">Contact</a>
-        </nav>
+        <p class="cover-lead">Cyber Security student at SIM – University of Wollongong, exploring where AI meets security. Photographer since 14.</p>
+        <ul class="stats">
+          <li><b>08</b><span>projects</span></li>
+          <li><b>02</b><span>live ML demos</span></li>
+          <li><b>'27</b><span>graduating</span></li>
+        </ul>
+        <div class="cover-links">
+          <a class="btn solid" href="#projects">See my work</a>
+          <a class="btn" href="#about">About me</a>
+        </div>
+        <div class="socials cover-socials">
+          <a href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a>
+          <a href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a>
+          <a href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener" aria-label="Instagram (@kimmushots)" title="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
+        </div>
       </div>
 
-      <a class="cover-next" href="#about" aria-label="Go to About">Explore<span aria-hidden="true"></span></a>
+      <figure class="negative" aria-label="A short profile written as code">
+        <p class="edge" aria-hidden="true"><span>KT 400</span><span>▸ 01A</span><span>2026</span></p>
+        <div class="editor">
+          <p class="editor-bar" aria-hidden="true"><i></i><i></i><i></i><span>kimberly.js</span></p>
+<pre><code><span class="k">const</span> kimberly = {
+  <span class="p">based</span>:     <span class="s">"Singapore"</span>,
+  <span class="p">studying</span>:  <span class="s">"Cyber Security @ SIM–UOW"</span>,
+  <span class="p">exploring</span>: [<span class="s">"AI governance"</span>, <span class="s">"AI security"</span>,
+              <span class="s">"blue &amp; purple team"</span>, <span class="s">"forensics"</span>],
+  <span class="p">offDuty</span>:   <span class="s">"photography &amp; video"</span>,
+  <span class="p">status</span>:    <span class="s">"open to roles"</span>,
+};</code></pre>
+        </div>
+        <p class="edge" aria-hidden="true"><span>02</span><span>▸ 02A</span><span>SG</span></p>
+      </figure>
+    </div>
+
+    <div class="reel" aria-hidden="true">
+      <div class="reel-track">
+        <span>AI governance</span><span>AI security</span><span>Blue team</span><span>Digital forensics</span><span>Data analytics</span><span>Machine learning</span><span>Photography</span><span>Videography</span>
+        <span>AI governance</span><span>AI security</span><span>Blue team</span><span>Digital forensics</span><span>Data analytics</span><span>Machine learning</span><span>Photography</span><span>Videography</span>
+      </div>
     </div>
   </header>
 
   <div class="layout">
     <!-- Sidebar: name, tagline and a film-strip menu -->
     <aside class="side" id="top">
-      <div class="glow" aria-hidden="true"><span></span><span></span></div>
-
       <div class="side-head">
         <p class="eyebrow">Portfolio <span class="frame-count" id="frame-count" aria-hidden="true">Frame 01 / 06</span></p>
         <a href="#about" class="name">KIMBERLY<span class="corner" aria-hidden="true"></span><br>TAN</a>
@@ -65,9 +106,9 @@
 
       <div class="side-foot">
         <div class="socials">
-          <a href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a>
+          <a href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a>
+          <a href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener" aria-label="Instagram (@kimmushots)" title="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
         </div>
         <p class="where"><i class="dot" aria-hidden="true"></i>Singapore · open to roles</p>
       </div>
@@ -299,11 +340,11 @@
       <section id="contact" class="section contact" data-frame="06">
         <p class="frame-label"><span>06</span>Contact</p>
         <h2 class="reveal">Let's connect <span class="spark" aria-hidden="true">✨</span></h2>
-        <p class="reveal">I'm open to roles in AI governance, data analytics and secure software delivery.</p>
+        <p class="reveal">I'm open to roles where AI meets security: AI governance, AI security and blue-team work.</p>
         <div class="actions reveal">
-          <a class="btn solid" href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn" href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn" href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="btn solid" href="https://www.linkedin.com/in/kimberlyabigailtan" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/KimberlyAbigailT" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+          <a class="btn" href="https://www.instagram.com/kimmushots/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
         </div>
         <p class="footer">© <span id="year">2026</span> Kimberly Tan · Singapore</p>
       </section>
@@ -321,6 +362,6 @@
     <div class="modal-body" id="demo-body"></div>
   </dialog>
 
-  <script src="script.js?v=202612221148"></script>
+  <script src="script.js?v=202612221200"></script>
 </body>
 </html>
