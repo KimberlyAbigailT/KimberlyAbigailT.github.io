@@ -493,7 +493,7 @@ a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
 
 /* ---------- Screen tiles on cards (pick a screen) ---------- */
 .screens { margin-top: 4px; }
-.screens-label { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--peach); margin: 0 0 10px; }
+.card .screens-label, .screens-label { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--peach); margin: 0 0 10px; }
 .screens-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .screen-tile {
   padding: 0; border: 1px solid var(--line); background: #0b0f17; color: var(--soft); cursor: pointer; text-align: left;
