@@ -171,7 +171,7 @@
   var viewers = {
     caa: {
       title: 'Creative Arts Academy · prototype',
-      tip: '<b>How to explore:</b> click buttons and menu links in the design, just like a website. Not sure what is clickable? Click any empty spot and the clickable areas flash blue. Switch screens on the left any time.',
+      tip: '<b>How to explore:</b> click buttons and menu links in the design, just like a website. Not sure what is clickable? Click any empty spot and the clickable areas flash blue. Switch screens on the left any time. If the design does not appear, use <b>Open in Figma</b> at the top right.',
       screens: [['caa-home', 'Home', '166:1130'], ['caa-events', 'Events', '166:1050'], ['caa-admissions', 'Apply', '166:1015'], ['caa-community', 'Community', '166:933'], ['caa-courses', 'Courses', '166:854']],
       link: function (id) { return FIGMA + '?node-id=' + id.replace(':', '-') + '&scaling=scale-down-width&content-scaling=fixed&page-id=166%3A362&starting-point-node-id=' + encodeURIComponent(id); },
       show: function (stage, s) {
