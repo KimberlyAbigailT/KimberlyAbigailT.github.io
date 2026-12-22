@@ -455,3 +455,38 @@ a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
 .thumb-code span:first-child { color: var(--sky); font-size: 15px; }
 .thumb-code em { font-style: normal; color: var(--muted); font-size: 12.5px; }
 @media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } .card:hover .thumb img { transform: none; } }
+
+/* ---------- Projects as a list with a floating preview (desktop, mouse) ---------- */
+#peek { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) {
+  .cards { grid-template-columns: 1fr; gap: 0; counter-reset: proj; border-bottom: 1px solid var(--line); }
+  .card {
+    counter-increment: proj; display: grid; column-gap: 26px; padding: 26px 12px 24px;
+    grid-template-columns: 44px minmax(0, 1fr) clamp(240px, 32%, 330px);
+    grid-template-areas: "n k ." "n h ." "n p ." "n t ." "n a .";
+    background: transparent; border: 0; border-top: 1px solid var(--line);
+  }
+  .card::before { content: counter(proj, decimal-leading-zero); grid-area: n; font: 500 12.5px var(--mono); color: var(--muted); padding-top: 3px; }
+  .card .thumb { display: none; }
+  .card .kicker { grid-area: k; margin-bottom: 4px; font-size: 11.5px; }
+  .card h3 { grid-area: h; font-size: 24px; font-weight: 400; margin-bottom: 8px; transition: transform .35s ease, color .25s; }
+  .card > p:not(.kicker) { grid-area: p; margin: 0 0 12px; font-size: 15px; }
+  .card .tags { grid-area: t; margin: 0; gap: 0; }
+  .card .tags li { border: 0; background: none; padding: 0; font: 400 12px var(--mono); color: var(--muted); }
+  .card .tags li + li::before { content: "·"; margin: 0 8px; color: var(--line); color: rgba(243, 238, 230, .3); }
+  .card .card-actions { grid-area: a; margin: 14px 0 0; }
+  .card:hover, .js .card.reveal.in:hover { transform: none; box-shadow: none; background: rgba(243, 238, 230, .03); }
+  .card:hover h3 { transform: translateX(8px); color: var(--peach); }
+  .card:hover::before { color: var(--peach); }
+  .card.vf::after { display: none; }
+
+  #peek {
+    display: block; position: fixed; left: 0; top: 0; z-index: 40; aspect-ratio: 16 / 10;
+    pointer-events: none; overflow: hidden; background: #0b0f17; border-radius: 4px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, .5); opacity: 0; scale: .85; rotate: -2deg;
+    transition: opacity .25s ease, scale .35s cubic-bezier(.2, .8, .2, 1), rotate .35s ease;
+  }
+  #peek.on { opacity: 1; scale: 1; rotate: 0deg; }
+  #peek .thumb { margin: 0; height: 100%; aspect-ratio: auto; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #peek { transition: opacity .2s; scale: 1; rotate: 0deg; } }

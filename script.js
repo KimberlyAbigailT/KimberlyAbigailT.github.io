@@ -112,3 +112,49 @@
   window.addEventListener('keydown', done, { once: true });
   setTimeout(done, 3000);
 })();
+
+// Projects: on desktop, hovering a project shows its picture in the list's right column,
+// gliding to follow the cursor up and down without covering any text
+(function () {
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
+  var list = document.getElementById('cards');
+  var cards = document.querySelectorAll('#cards .card');
+  if (!list || !cards.length) return;
+  var peek = document.createElement('div');
+  peek.id = 'peek'; peek.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(peek);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var y = 0, ty = 0, raf = 0, current = null;
+  function size() {
+    var w = Math.max(240, Math.min(330, list.offsetWidth * 0.32));
+    peek.style.width = w + 'px';
+    return w;
+  }
+  function place() {
+    if (!current) { raf = 0; return; }
+    var w = peek.offsetWidth, h = peek.offsetHeight, r = current.getBoundingClientRect(), L = list.getBoundingClientRect();
+    var target = Math.min(Math.max(ty - h / 2, r.top + 10), r.bottom - h - 10);
+    target = Math.min(Math.max(target, 12), window.innerHeight - h - 12);
+    y += (target - y) * (reduce ? 1 : 0.16);
+    peek.style.transform = 'translate(' + (L.right - w - 12) + 'px,' + y + 'px)';
+    raf = Math.abs(target - y) > 0.5 ? requestAnimationFrame(place) : 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(place); }
+  cards.forEach(function (card) {
+    card.addEventListener('mouseenter', function (e) {
+      if (!fine.matches) return;
+      var thumb = card.querySelector('.thumb');
+      if (!thumb) return;
+      var c = thumb.cloneNode(true);
+      c.querySelectorAll('img').forEach(function (i) { i.removeAttribute('loading'); });
+      peek.innerHTML = ''; peek.appendChild(c);
+      size();
+      ty = e.clientY;
+      if (!peek.classList.contains('on')) y = Math.min(Math.max(ty - peek.offsetHeight / 2, card.getBoundingClientRect().top + 10), window.innerHeight - peek.offsetHeight - 12);
+      current = card; peek.classList.add('on'); kick();
+    });
+    card.addEventListener('mousemove', function (e) { ty = e.clientY; kick(); });
+    card.addEventListener('mouseleave', function () { current = null; peek.classList.remove('on'); });
+  });
+  window.addEventListener('scroll', function () { if (current) kick(); }, { passive: true });
+})();

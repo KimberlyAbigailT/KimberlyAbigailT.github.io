@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612221239">
+  <link rel="stylesheet" href="style.css?v=202612221242">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -45,8 +45,8 @@
         <p class="cover-tag">Analytical thinking, creative <span style="white-space:nowrap">expression <span class="spark" aria-hidden="true">✨</span></span></p>
         <p class="cover-lead">Cyber Security student at SIM – University of Wollongong, exploring where AI meets security. Photographer since 14.</p>
         <ul class="stats">
-          <li><b>08</b><span>projects</span></li>
-          <li><b>02</b><span>live ML demos</span></li>
+          <li><b>07</b><span>projects</span></li>
+          <li><b>03</b><span>live ML demos</span></li>
           <li><b>'27</b><span>graduating</span></li>
         </ul>
         <div class="cover-links">
@@ -260,12 +260,16 @@
             </div>
           </article>
 
-          <article class="card vf reveal" data-cat="ml">
+          <article class="card vf reveal" data-cat="ml live">
             <div class="thumb"><img src="img/projects/houseplant.png" alt="Houseplant photos with detection boxes from the classifier" loading="lazy" width="640" height="400"><span class="frame-no" aria-hidden="true">▸ 06A</span></div>
-            <p class="kicker">AutoML</p>
-            <h3>Houseplant health classifier</h3>
-            <p>Classifies images of houseplants as healthy or needing attention, so owners can act sooner.</p>
-            <ul class="tags"><li>AutoML</li><li>Image classification</li></ul>
+            <p class="kicker">Computer vision · Object detection <span class="live">Live</span></p>
+            <h3>Plant health detector</h3>
+            <p>Upload a photo of your houseplants: an object-detection model boxes each plant and flags whether it looks healthy or needs attention, such as wilting, yellowing or browning leaves.</p>
+            <ul class="tags"><li>PyTorch</li><li>torchvision</li><li>ONNX Runtime</li><li>Streamlit</li></ul>
+            <div class="card-actions">
+              <button type="button" class="link-btn" data-demo="https://kimberly-plant-health-detector.streamlit.app/" data-title="Plant health detector">Try it here</button>
+              <a class="link-btn" href="https://kimberly-plant-health-detector.streamlit.app/" target="_blank" rel="noopener">New tab ↗</a>
+            </div>
           </article>
 
           <article class="card vf reveal" data-cat="ux">
@@ -276,13 +280,6 @@
             <ul class="tags"><li>Power BI</li><li>Lean UX</li><li>Dashboard design</li></ul>
           </article>
 
-          <article class="card vf reveal" data-cat="ux">
-            <div class="thumb"><img src="img/projects/sg-powerbi.png" alt="Power BI dashboard on graduate employment and salaries in Singapore" loading="lazy" width="640" height="400" style="object-position:top left"><span class="frame-no" aria-hidden="true">▸ 08A</span></div>
-            <p class="kicker">Visual analytics</p>
-            <h3>Is Singapore a good place to live?</h3>
-            <p>Collected data on living conditions in Singapore and analysed it in Power BI with clear visualisations to answer the question.</p>
-            <ul class="tags"><li>Power BI</li><li>Data modelling</li></ul>
-          </article>
         </div>
         <p class="note">Live demos run on Streamlit's free tier and may take about a minute to wake up. Most other project code lives in private coursework repositories; I'm happy to walk through any of them.</p>
       </section>
@@ -373,6 +370,6 @@
     <div class="modal-body" id="demo-body"></div>
   </dialog>
 
-  <script src="script.js?v=202612221239"></script>
+  <script src="script.js?v=202612221242"></script>
 </body>
 </html>
