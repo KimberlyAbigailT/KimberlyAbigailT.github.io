@@ -233,6 +233,9 @@ main { min-width: 0; padding: 0 clamp(24px, 5vw, 72px); max-width: 1060px; }
 .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .cert { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--sky); }
 .cert .cert-name { font-size: 15.5px; }
+a.cert-link { color: var(--text); text-decoration: none; border-left-color: var(--peach); transition: border-color .2s, transform .2s; }
+a.cert-link:hover, a.cert-link:focus-visible { border-color: var(--peach); transform: translateY(-2px); }
+a.cert-link .date { color: var(--peach); }
 .edu { list-style: none; padding: 0; margin: 0; }
 .edu li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
 .edu li:last-child { border-bottom: 0; }
