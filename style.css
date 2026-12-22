@@ -430,3 +430,27 @@ a.cert-link:hover img { transform: rotate(-6deg) scale(1.05); }
   .editor pre { font-size: 11px; }
   .stats span { font-size: 10px; letter-spacing: .08em; }
 }
+
+/* ---------- Project thumbnails (film frames) ---------- */
+.thumb {
+  position: relative; margin: -24px -24px 20px; aspect-ratio: 16 / 10; overflow: hidden;
+  background: #0b0f17; border-bottom: 1px solid var(--line);
+}
+.thumb::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; z-index: 1;
+  background: #05080d repeating-linear-gradient(90deg, transparent 0 8px, rgba(233, 225, 211, .7) 8px 16px, transparent 16px 24px) 0 3px / 100% 6px no-repeat;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .5s ease; }
+.card:hover .thumb img { transform: scale(1.04); }
+.frame-no {
+  position: absolute; left: 10px; bottom: 10px; z-index: 1; padding: 3px 8px;
+  font: 500 10.5px var(--mono); letter-spacing: .16em; color: var(--peach); background: rgba(5, 8, 13, .85);
+}
+.thumb-blank {
+  display: grid; place-items: center;
+  background-color: #0b0f17; background-image: radial-gradient(rgba(243, 238, 230, .08) 1px, transparent 1px); background-size: 18px 18px;
+}
+.thumb-code { display: flex; flex-direction: column; gap: 6px; font: 400 14px var(--mono); color: var(--soft); padding: 0 22px; }
+.thumb-code span:first-child { color: var(--sky); font-size: 15px; }
+.thumb-code em { font-style: normal; color: var(--muted); font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } .card:hover .thumb img { transform: none; } }
