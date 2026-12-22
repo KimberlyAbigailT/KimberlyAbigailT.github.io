@@ -148,13 +148,14 @@
       var c = thumb.cloneNode(true);
       c.querySelectorAll('img').forEach(function (i) { i.removeAttribute('loading'); });
       peek.innerHTML = ''; peek.appendChild(c);
+      c.querySelectorAll('video').forEach(function (v) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); });
       size();
       ty = e.clientY;
       if (!peek.classList.contains('on')) y = Math.min(Math.max(ty - peek.offsetHeight / 2, card.getBoundingClientRect().top + 10), window.innerHeight - peek.offsetHeight - 12);
       current = card; peek.classList.add('on'); kick();
     });
     card.addEventListener('mousemove', function (e) { ty = e.clientY; kick(); });
-    card.addEventListener('mouseleave', function () { current = null; peek.classList.remove('on'); });
+    card.addEventListener('mouseleave', function () { current = null; peek.classList.remove('on'); peek.querySelectorAll('video').forEach(function (v) { v.pause(); }); });
   });
   window.addEventListener('scroll', function () { if (current) kick(); }, { passive: true });
 })();
@@ -319,22 +320,16 @@
   wrap.addEventListener('mouseleave', function () { vids.forEach(function (v) { v.pause(); }); });
 })();
 
-// Project videos: play in the demo window with captions; unloaded again on close
+// Card videos (phones and tablets): play silently while on screen
 (function () {
-  var modal = document.getElementById('demo-modal');
-  var body = document.getElementById('demo-body');
-  var title = document.getElementById('demo-title');
-  var newtab = document.getElementById('demo-newtab');
-  if (!modal || !modal.showModal) return;
-  document.querySelectorAll('[data-video]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      title.textContent = btn.dataset.title;
-      newtab.hidden = true;
-      body.innerHTML = '<div class="video-stage"><video controls autoplay playsinline preload="auto" poster="' + btn.dataset.poster + '">' +
-        '<source src="' + btn.dataset.video + '" type="video/mp4">' +
-        (btn.dataset.captions ? '<track kind="captions" src="' + btn.dataset.captions + '" srclang="en" label="English">' : '') +
-        '</video></div>';
-      modal.showModal();
+  var vids = document.querySelectorAll('#cards .thumb-video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
     });
-  });
+  }, { threshold: 0.5 });
+  vids.forEach(function (v) { io.observe(v); });
 })();
