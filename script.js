@@ -171,7 +171,7 @@
   var viewers = {
     caa: {
       title: 'Creative Arts Academy · prototype',
-      tip: '<b>How to explore:</b> click buttons and menu links in the design, just like a website. Switch screens on the left any time. If the design does not appear, use <b>Open in Figma</b> at the top right.',
+      tip: '<b>How to explore:</b> use the screens on the left to move between pages of the design. If the design does not appear, use <b>Open in Figma</b> at the top right.',
       screens: [['caa-home', 'Home', '166:1130'], ['caa-events', 'Events', '166:1050'], ['caa-admissions', 'Apply', '166:1015'], ['caa-community', 'Community', '166:933'], ['caa-courses', 'Courses', '166:854']],
       link: function (id) { return FIGMA + '?node-id=' + id.replace(':', '-') + '&scaling=scale-down-width&content-scaling=fixed&page-id=166%3A362&starting-point-node-id=' + encodeURIComponent(id); },
       show: function (stage, s) {
@@ -182,9 +182,9 @@
     },
     eco: {
       title: 'EcoSnacks · screens',
-      tip: '<b>Screens from the running app</b> with demo data. Pick a screen on the left; scroll to see the whole page.',
+      tip: '<b>Screens from the running app</b> with demo data. Pick a screen on the left to switch between them.',
       screens: [['ecosnacks-home', 'Home'], ['ecosnacks-catalogue', 'Catalogue'], ['ecosnacks-events', 'Events'], ['ecosnacks-admin-users', 'Admin · users']],
-      show: function (stage, s) { stage.innerHTML = '<img src="img/projects/' + s[0] + '.png" alt="EcoSnacks ' + s[1] + ' screen">'; }
+      show: function (stage, s) { stage.innerHTML = '<img class="fit" src="img/projects/' + s[0] + '.png" alt="EcoSnacks ' + s[1] + ' screen">'; }
     },
     adv: {
       title: 'Attacking & defending image classifiers · results',
